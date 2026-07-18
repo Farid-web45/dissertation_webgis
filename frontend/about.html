@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About | Dissertation Geodatabase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-md public-navbar navbar-dark" style="background: var(--forest); border-bottom: 3px solid var(--brass);">
+  <div class="container">
+    <a class="navbar-brand text-white" href="index.html"><span class="text-brass" style="font-size:22px;">◈</span> Dissertation Geodatabase</a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <i class="bi bi-list text-white fs-3"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav ms-auto align-items-md-center gap-md-3">
+        <li class="nav-item"><a class="nav-link text-white" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link text-brass fw-semibold" href="about.html">About</a></li>
+        <li class="nav-item" id="navAuthArea"></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="container" style="max-width: 780px; padding: 60px 24px;">
+  <h1 class="display-hdg fw-bold mb-3" style="color: var(--forest);">About This Project</h1>
+  <p class="lead text-secondary mb-5">
+    A Web-Based Geospatial Framework for Integrating Research Metadata and
+    Visualizing Dissertation Outputs, developed as a final year project at
+    Ardhi University, School of Geospatial Sciences and Technology.
+  </p>
+
+  <div class="card mb-4">
+    <div class="card-body p-4">
+      <h5 class="text-brass text-uppercase small fw-bold mb-3" style="letter-spacing:0.5px;">Purpose</h5>
+      <p class="mb-0">
+        Dissertation reports and the geospatial data behind them are often scattered
+        across personal drives and paper archives, making them hard to discover or
+        reuse. This system centralizes dissertation reports, their research metadata,
+        and their linked spatial and raw datasets into a single searchable, map-based
+        platform.
+      </p>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-body p-4">
+      <h5 class="text-brass text-uppercase small fw-bold mb-3" style="letter-spacing:0.5px;">Objectives</h5>
+      <ol class="mb-0 ps-3">
+        <li class="mb-2">To identify the user requirements for a geodatabase-driven dissertation archive.</li>
+        <li class="mb-2">To design a unified relational geodatabase linking dissertation reports with their multi-format raw datasets and derived outputs.</li>
+        <li class="mb-0">To design and deploy a web-GIS interface integrating PostGIS, GeoServer-style layer cataloging, and Leaflet.js to support efficient visualization, search, and retrieval of dissertation reports and their associated geospatial metadata.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-body p-4">
+      <h5 class="text-brass text-uppercase small fw-bold mb-3" style="letter-spacing:0.5px;">Technology Stack</h5>
+      <div class="row g-3">
+        <div class="col-sm-6">
+          <div class="border rounded-3 p-3 h-100">
+            <div class="small text-brass fw-bold text-uppercase mb-1">Database</div>
+            <div>PostgreSQL + PostGIS</div>
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="border rounded-3 p-3 h-100">
+            <div class="small text-brass fw-bold text-uppercase mb-1">Backend</div>
+            <div>Python (Flask REST API)</div>
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="border rounded-3 p-3 h-100">
+            <div class="small text-brass fw-bold text-uppercase mb-1">Frontend</div>
+            <div>Bootstrap 5, Leaflet.js</div>
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="border rounded-3 p-3 h-100">
+            <div class="small text-brass fw-bold text-uppercase mb-1">Authentication</div>
+            <div>JWT login, restricted to ARU students</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-body p-4">
+      <h5 class="text-brass text-uppercase small fw-bold mb-3" style="letter-spacing:0.5px;">Access</h5>
+      <p class="mb-0">
+        This platform is restricted to Ardhi University students. Access requires
+        registration with a valid ARU registration number (format: <code>30607/T.2020</code>).
+      </p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer text-center py-4">
+  <p class="mb-0 small">Final Year Project &middot; School of Geospatial Sciences and Technology &middot; Ardhi University</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="auth.js"></script>
+<script>
+  const student = getStudent();
+  document.getElementById("navAuthArea").innerHTML = student
+    ? `<a href="map.html" class="btn btn-brass btn-sm px-3">Enter Geodatabase</a>`
+    : `<a href="login.html" class="nav-link text-white d-inline">Log in</a>`;
+</script>
+</body>
+</html>

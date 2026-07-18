@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dissertation Geodatabase | Ardhi University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="hero-photo">
+  <nav class="navbar navbar-expand-md public-navbar" style="position:absolute; top:0; left:0; right:0; z-index:10;">
+    <div class="container">
+      <a class="navbar-brand text-white" href="index.html">
+        <span class="text-brass" style="font-size:22px;">◈</span>
+        Dissertation Geodatabase
+      </a>
+      <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+        <i class="bi bi-list text-white fs-3"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto align-items-md-center gap-md-3">
+          <li class="nav-item"><a class="nav-link text-white" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="about.html">About</a></li>
+          <li class="nav-item" id="navAuthArea"></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="hero-body">
+    <div class="container">
+      <span class="hero-eyebrow">Ardhi University &middot; School of Geospatial Sciences and Technology</span>
+      <h1>A Web-Based Geospatial Framework for Dissertation Research</h1>
+      <p class="lead">Explore, search, and visualize dissertation outputs and their research metadata
+        on an interactive map &mdash; built for Ardhi University students and researchers.</p>
+      <div id="heroActions" class="d-flex gap-3 flex-wrap"></div>
+    </div>
+  </div>
+</div>
+
+<section class="py-5" style="background: var(--paper);">
+  <div class="container py-4">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="feature-icon-wrap"><i class="bi bi-search"></i></div>
+        <h5>Search &amp; Discover</h5>
+        <p class="text-secondary">Find dissertations by title, keyword, department, or year in seconds.</p>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-icon-wrap"><i class="bi bi-geo-alt"></i></div>
+        <h5>Visualize on the Map</h5>
+        <p class="text-secondary">See exactly where each study was conducted, with linked spatial layers.</p>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-icon-wrap"><i class="bi bi-layers"></i></div>
+        <h5>Rich Metadata</h5>
+        <p class="text-secondary">Access CRS, data sources, methodology, raw datasets, and derived outputs for every record.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer text-center py-4">
+  <p class="mb-0 small">Final Year Project &middot; School of Geospatial Sciences and Technology &middot; Ardhi University</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="auth.js"></script>
+<script>
+  const student = getStudent();
+  document.getElementById("navAuthArea").innerHTML = student
+    ? `<a href="map.html" class="btn btn-brass btn-sm px-3">Enter Geodatabase</a>`
+    : `<a href="login.html" class="nav-link text-white d-inline">Log in</a>`;
+
+  document.getElementById("heroActions").innerHTML = student
+    ? `<a href="map.html" class="btn btn-brass btn-lg"><i class="bi bi-map me-2"></i>Enter Geodatabase</a>`
+    : `<a href="login.html" class="btn btn-brass btn-lg">Log in to Continue</a>
+       <a href="register.html" class="btn btn-outline-light btn-lg">Create an Account</a>`;
+</script>
+</body>
+</html>

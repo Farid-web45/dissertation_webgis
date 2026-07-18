@@ -1,0 +1,354 @@
+/* =====================================================================
+   Theme: Bootstrap 5, re-themed with our brand palette
+   (deep survey-green + weathered brass, on a warm parchment surface)
+   Bootstrap 5.3 exposes its colors as CSS variables, so we override
+   them here instead of recompiling Sass.
+   ===================================================================== */
+:root {
+  --forest:      #16332B;
+  --forest-2:    #1F4A3D;
+  --sage:        #6E9B85;
+  --brass:       #B8863B;
+  --brass-light: #D9A85C;
+  --parchment:   #F6F2E9;
+  --paper:       #FFFFFF;
+  --ink:         #1C231F;
+  --ink-soft:    #5B6660;
+  --line:        #E1DACB;
+  --danger:      #9A3324;
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+
+  /* Re-theme Bootstrap's own variables */
+  --bs-primary: #16332B;
+  --bs-primary-rgb: 22, 51, 43;
+  --bs-secondary: #6E9B85;
+  --bs-secondary-rgb: 110, 155, 133;
+  --bs-body-font-family: var(--font-body);
+  --bs-body-color: var(--ink);
+  --bs-body-bg: var(--parchment);
+  --bs-link-color: var(--forest);
+  --bs-link-hover-color: var(--forest-2);
+  --bs-border-color: var(--line);
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--parchment);
+}
+
+h1, h2, h3, h4, h5, .display-hdg { font-family: var(--font-display); }
+
+a { text-decoration: none; }
+
+/* ---------------- Brass accent utilities (Bootstrap has no 5th theme
+   color slot without a Sass rebuild, so these are hand-rolled) ---------------- */
+.btn-brass {
+  background: var(--brass); border-color: var(--brass); color: var(--forest); font-weight: 600;
+}
+.btn-brass:hover { background: var(--brass-light); border-color: var(--brass-light); color: var(--forest); }
+.text-brass { color: var(--brass) !important; }
+.bg-brass { background: var(--brass) !important; }
+.border-brass { border-color: var(--brass) !important; }
+.badge-brass { background: var(--brass-light); color: var(--forest); }
+
+.btn-primary { font-weight: 600; }
+.btn-outline-primary { font-weight: 600; }
+
+/* Bootstrap 5.3 hardcodes --bs-btn-bg etc. inside .btn-primary itself,
+   so overriding --bs-primary alone doesn't recolor it — override directly. */
+.btn-primary {
+  --bs-btn-bg: var(--forest);
+  --bs-btn-border-color: var(--forest);
+  --bs-btn-hover-bg: var(--forest-2);
+  --bs-btn-hover-border-color: var(--forest-2);
+  --bs-btn-active-bg: var(--forest-2);
+  --bs-btn-active-border-color: var(--forest-2);
+  --bs-btn-disabled-bg: var(--forest);
+  --bs-btn-disabled-border-color: var(--forest);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--forest);
+  --bs-btn-border-color: var(--forest);
+  --bs-btn-hover-bg: var(--forest);
+  --bs-btn-hover-border-color: var(--forest);
+  --bs-btn-active-bg: var(--forest);
+  --bs-btn-active-border-color: var(--forest);
+}
+.btn-outline-secondary {
+  --bs-btn-color: var(--ink-soft);
+  --bs-btn-border-color: var(--line);
+  --bs-btn-hover-bg: var(--forest);
+  --bs-btn-hover-border-color: var(--forest);
+}
+.text-primary { color: var(--forest) !important; }
+.bg-primary { background-color: var(--forest) !important; }
+.border-primary { border-color: var(--forest) !important; }
+a { color: var(--forest); }
+a:hover { color: var(--forest-2); }
+.form-control:focus, .form-select:focus {
+  border-color: var(--brass);
+  box-shadow: 0 0 0 0.25rem rgba(184,134,59,0.18);
+}
+.spinner-border { color: currentColor; }
+.dropdown-item:hover, .dropdown-item:focus { background-color: var(--parchment); }
+.dropdown-item.text-danger:hover { background-color: #FBE9E7; }
+.badge.bg-brass, .badge-brass { background: var(--brass-light) !important; color: var(--forest) !important; }
+
+.card {
+  border-color: var(--line);
+  box-shadow: 0 1px 3px rgba(22,51,43,0.06);
+}
+
+/* =====================================================================
+   Public site chrome (Home / About / Login / Register)
+   ===================================================================== */
+.public-navbar {
+  padding: 14px 0;
+  transition: background .2s, box-shadow .2s;
+}
+.public-navbar .navbar-brand {
+  font-family: var(--font-display); font-weight: 700; font-size: 19px;
+  display: flex; align-items: center; gap: 10px;
+}
+.public-navbar .nav-link { font-weight: 500; }
+
+/* ---------------- Hero (Home page) ---------------- */
+.hero-photo {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-image:
+    linear-gradient(180deg, rgba(22,51,43,0.88) 0%, rgba(22,51,43,0.72) 45%, rgba(22,51,43,0.55) 100%),
+    url('https://picsum.photos/id/1015/1920/1200');
+  background-size: cover;
+  background-position: center;
+}
+.hero-body {
+  flex: 1; display: flex; align-items: center;
+  padding: 60px 0 90px;
+}
+.hero-eyebrow {
+  display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: 0.8px;
+  text-transform: uppercase; color: var(--brass-light); margin-bottom: 18px;
+}
+.hero-photo h1 {
+  color: #fff; font-size: 46px; line-height: 1.2; margin-bottom: 20px; max-width: 700px;
+}
+.hero-photo p.lead {
+  color: rgba(255,255,255,0.85); font-size: 18px; max-width: 560px; margin-bottom: 32px;
+}
+.hero-photo .btn-lg { padding: 13px 30px; border-radius: 8px; }
+
+/* ---------------- Feature cards / About sections ---------------- */
+.feature-icon-wrap {
+  width: 52px; height: 52px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  background: #EAF1EC; color: var(--forest); font-size: 24px; margin-bottom: 14px;
+}
+.site-footer { background: var(--forest); color: var(--sage); }
+.site-footer a { color: var(--brass-light); }
+
+/* ---------------- Auth pages ---------------- */
+.auth-wrap {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  background: var(--parchment);
+  padding: 40px 16px;
+}
+.auth-card { max-width: 440px; width: 100%; border-top: 4px solid var(--brass); }
+.input-group-text { background: var(--paper); color: var(--brass); border-color: var(--line); }
+
+/* =====================================================================
+   Dashboard shell (map.html) — AdminLTE-inspired: dark sidebar,
+   light top navbar, card-based content
+   ===================================================================== */
+.dash-wrapper { min-height: 100vh; display: flex; }
+
+/* ---- Sidebar ---- */
+.dash-sidebar {
+  width: 260px; flex-shrink: 0;
+  background: var(--forest);
+  color: var(--parchment);
+  display: flex; flex-direction: column;
+  border-right: 3px solid var(--brass);
+  transition: margin-left .25s ease;
+}
+.dash-sidebar-brand {
+  display: flex; align-items: center; gap: 10px;
+  padding: 18px 20px; border-bottom: 1px solid rgba(255,255,255,0.12);
+  color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 16px;
+}
+.dash-sidebar-brand .mark { color: var(--brass-light); font-size: 24px; }
+.dash-nav { padding: 16px 12px; flex: 1; }
+.dash-nav-header {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;
+  color: var(--sage); padding: 8px 12px 6px;
+}
+.dash-nav-link {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 12px; border-radius: 8px; margin-bottom: 3px;
+  color: rgba(255,255,255,0.85); font-size: 14.5px; font-weight: 500;
+}
+.dash-nav-link i { font-size: 17px; width: 20px; text-align: center; }
+.dash-nav-link:hover { background: rgba(255,255,255,0.08); color: #fff; }
+.dash-nav-link.active { background: var(--brass); color: var(--forest); font-weight: 700; }
+.dash-nav-link.disabled {
+  color: rgba(255,255,255,0.35); cursor: default; pointer-events: none;
+}
+.dash-nav-link .soon-badge {
+  margin-left: auto; font-size: 9.5px; font-weight: 700; letter-spacing: 0.3px;
+  background: rgba(255,255,255,0.12); color: var(--sage); padding: 2px 6px; border-radius: 10px;
+}
+.dash-sidebar-footer {
+  padding: 14px 20px; font-size: 12px; color: var(--sage); border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+/* ---- Main column ---- */
+.dash-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+.dash-navbar {
+  background: var(--paper); border-bottom: 1px solid var(--line);
+  padding: 12px 24px; display: flex; align-items: center; gap: 16px;
+}
+.dash-navbar .sidebar-collapse-btn {
+  border: none; background: transparent; font-size: 20px; color: var(--ink-soft); cursor: pointer;
+}
+.dash-breadcrumb { font-size: 13.5px; color: var(--ink-soft); }
+.dash-breadcrumb strong { color: var(--ink); }
+.dash-navbar .ms-auto { display: flex; align-items: center; gap: 14px; }
+
+.user-chip {
+  display: flex; align-items: center; gap: 10px; cursor: pointer;
+  padding: 6px 10px; border-radius: 8px;
+}
+.user-chip:hover { background: var(--parchment); }
+.user-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--forest); color: #fff; font-weight: 700; font-size: 13.5px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.dash-content { padding: 24px; flex: 1; overflow-y: auto; }
+.dash-page-title { font-family: var(--font-display); font-weight: 700; font-size: 24px; margin-bottom: 2px; }
+.dash-page-subtitle { color: var(--ink-soft); font-size: 14px; margin-bottom: 22px; }
+
+/* ---- Stat / small-box cards ---- */
+.stat-card {
+  border: 1px solid var(--line); border-radius: 12px; background: var(--paper);
+  padding: 18px 20px; display: flex; align-items: center; gap: 16px;
+  border-left: 4px solid var(--brass);
+}
+.stat-card.variant-sage { border-left-color: var(--sage); }
+.stat-card.variant-forest { border-left-color: var(--forest); }
+.stat-icon {
+  width: 46px; height: 46px; border-radius: 10px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; font-size: 21px;
+  background: #F1E8D3; color: var(--brass);
+}
+.stat-card.variant-sage .stat-icon { background: #E7F0EA; color: var(--sage); }
+.stat-card.variant-forest .stat-icon { background: #E4EAE7; color: var(--forest); }
+.stat-number { font-family: var(--font-display); font-weight: 700; font-size: 24px; line-height: 1; }
+.stat-label { font-size: 12.5px; color: var(--ink-soft); margin-top: 3px; }
+
+/* ---- Filters card ---- */
+.filters-card .card-header {
+  background: var(--paper); font-weight: 700; font-size: 14px;
+  display: flex; align-items: center; gap: 8px; color: var(--forest);
+}
+.form-label-sm { font-size: 12.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; color: var(--ink-soft); }
+
+.filter-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #EFE7D3; color: var(--forest-2);
+  font-size: 12.5px; font-weight: 600;
+  padding: 5px 8px 5px 10px; border-radius: 20px;
+  border: 1px solid var(--brass-light);
+}
+.chip-x { background: none; border: none; cursor: pointer; color: var(--forest-2); font-size: 15px; line-height: 1; padding: 0 2px; }
+.chip-x:hover { color: var(--danger); }
+
+/* ---- Results list ---- */
+.result-item {
+  border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px;
+  margin-bottom: 8px; cursor: pointer; background: var(--paper);
+  transition: border-color .15s, background .15s, transform .1s;
+}
+.result-item:hover { border-color: var(--brass); background: #FBF7EE; transform: translateY(-1px); }
+.result-item h6 { font-family: var(--font-display); font-weight: 600; font-size: 14.5px; margin-bottom: 3px; }
+.result-item .muted { font-size: 12.5px; color: var(--ink-soft); }
+
+/* ---- Map card ---- */
+.map-card { padding: 0; overflow: hidden; }
+#map { width: 100%; height: 560px; }
+.map-legend {
+  position: absolute; bottom: 16px; left: 16px; z-index: 500;
+  background: rgba(255,255,255,0.96); padding: 8px 13px; border-radius: 8px;
+  font-size: 12.5px; font-weight: 500; box-shadow: 0 2px 10px rgba(0,0,0,0.14);
+  display: flex; align-items: center; gap: 7px;
+}
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--brass); border: 2px solid var(--forest); }
+
+.compare-panel {
+  position: absolute; top: 16px; left: 16px; z-index: 500;
+  background: rgba(255,255,255,0.97); padding: 12px 14px; border-radius: 10px;
+  box-shadow: 0 3px 14px rgba(0,0,0,0.18); font-size: 12.5px; min-width: 200px;
+  display: flex; flex-direction: column;
+}
+.compare-row { display: flex; align-items: center; gap: 8px; padding: 2px 0; }
+.compare-tag {
+  width: 20px; height: 20px; border-radius: 5px; background: var(--forest); color: #fff;
+  font-weight: 700; font-size: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+
+/* ---- Custom markers & clusters ---- */
+.pin-icon { filter: drop-shadow(0 2px 3px rgba(0,0,0,0.3)); }
+.cluster-icon {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--forest); border: 3px solid var(--brass-light);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+}
+.cluster-icon span { color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 13px; }
+
+.popup-title { font-family: var(--font-display); font-weight: 600; font-size: 14.5px; margin-bottom: 5px; }
+.popup-meta { font-size: 12.5px; color: var(--ink-soft); margin-bottom: 2px; }
+.popup-btn {
+  margin-top: 10px; width: 100%; padding: 7px; border: none; border-radius: 6px;
+  background: var(--forest); color: #fff; font-weight: 600; font-size: 12.5px; cursor: pointer;
+}
+.popup-btn:hover { background: var(--forest-2); }
+
+/* ---- Detail offcanvas ---- */
+.offcanvas-header { border-bottom: 1px solid var(--line); }
+.offcanvas-title { font-family: var(--font-display); font-weight: 700; }
+.detail-section h4 {
+  font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700;
+  color: var(--brass); margin: 20px 0 8px; padding-top: 14px; border-top: 1px solid var(--line);
+}
+.detail-section:first-of-type h4 { border-top: none; padding-top: 0; margin-top: 0; }
+.meta-row { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+.meta-row span { color: var(--ink-soft); }
+.dataset-row { font-size: 13.5px; padding: 8px 0; border-bottom: 1px dashed var(--line); line-height: 1.5; }
+
+/* ---- Skeleton loaders ---- */
+.skeleton-card {
+  height: 70px; border-radius: 10px;
+  background: linear-gradient(90deg, #EFEAE0 25%, #F6F2E9 37%, #EFEAE0 63%);
+  background-size: 400% 100%; animation: shimmer 1.4s ease infinite; margin-bottom: 8px;
+}
+@keyframes shimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+
+/* ---- Responsive sidebar ---- */
+@media (max-width: 992px) {
+  .dash-sidebar { position: fixed; top: 0; bottom: 0; left: 0; z-index: 1040; margin-left: -260px; }
+  .dash-sidebar.open { margin-left: 0; box-shadow: 8px 0 24px rgba(0,0,0,0.25); }
+  .dash-scrim { display: none; position: fixed; inset: 0; background: rgba(22,51,43,0.4); z-index: 1035; }
+  .dash-scrim.show { display: block; }
+  #map { height: 420px; }
+}
+@media (max-width: 576px) {
+  .hero-photo h1 { font-size: 32px; }
+}

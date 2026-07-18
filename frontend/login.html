@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log In | Dissertation Geodatabase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-dark" style="background: var(--forest); border-bottom: 3px solid var(--brass);">
+  <div class="container">
+    <a class="navbar-brand text-white" href="index.html"><span class="text-brass" style="font-size:22px;">◈</span> Dissertation Geodatabase</a>
+  </div>
+</nav>
+
+<div class="auth-wrap">
+  <div class="card auth-card shadow-sm">
+    <div class="card-body p-4 p-md-5">
+      <h3 class="fw-bold mb-1" style="color: var(--forest);">Student Login</h3>
+      <p class="text-secondary mb-4">Ardhi University students only</p>
+
+      <div id="authError" class="alert alert-danger py-2 small" style="display:none;"></div>
+
+      <div class="mb-3">
+        <label for="regNo" class="form-label-sm d-block mb-1">Registration Number</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-person-badge"></i></span>
+          <input id="regNo" type="text" class="form-control" placeholder="e.g. 30607/T.2020" autocomplete="username">
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label for="password" class="form-label-sm d-block mb-1">Password</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-lock"></i></span>
+          <input id="password" type="password" class="form-control" placeholder="Your password" autocomplete="current-password">
+        </div>
+      </div>
+
+      <button id="loginBtn" class="btn btn-primary w-100 py-2 fw-semibold">Log In</button>
+
+      <p class="text-center text-secondary small mt-4 mb-0">
+        Don't have an account? <a href="register.html" class="fw-semibold" style="color: var(--forest);">Register here</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="auth.js"></script>
+<script>
+  if (getToken()) window.location.href = "map.html";
+
+  const errorBox = document.getElementById("authError");
+  function showError(msg) { errorBox.textContent = msg; errorBox.style.display = "block"; }
+
+  document.getElementById("loginBtn").addEventListener("click", async () => {
+    const registration_no = document.getElementById("regNo").value.trim();
+    const password = document.getElementById("password").value;
+
+    if (!registration_no || !password) {
+      showError("Please enter your registration number and password.");
+      return;
+    }
+
+    try {
+      const res = await fetch(`${API_BASE}/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ registration_no, password })
+      });
+      const data = await res.json();
+
+      if (!res.ok) { showError(data.error || "Login failed."); return; }
+
+      saveSession(data.token, data.student);
+      window.location.href = "map.html";
+    } catch (err) {
+      showError("Could not reach the server. Is the Flask backend running?");
+      console.error(err);
+    }
+  });
+
+  document.getElementById("password").addEventListener("keypress", e => {
+    if (e.key === "Enter") document.getElementById("loginBtn").click();
+  });
+</script>
+</body>
+</html>
