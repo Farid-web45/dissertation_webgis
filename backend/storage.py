@@ -22,7 +22,7 @@ STORAGE_ENABLED = bool(SUPABASE_URL and SUPABASE_SERVICE_KEY)
 
 
 def _headers(content_type=None):
-    headers = {"Authorization": f"Bearer {SUPABASE_SERVICE_KEY}"}
+    headers = {"apikey": SUPABASE_SERVICE_KEY}
     if content_type:
         headers["Content-Type"] = content_type
     return headers
