@@ -1,5 +1,4 @@
-
-STORAGE_ENABLED = bool(SUPABASE_URL and SUPABASE_SERVICE_KEY)"""
+"""
 Cloud file storage helper (Supabase Storage).
 
 If SUPABASE_URL and SUPABASE_SERVICE_KEY are set (production), uploaded
@@ -19,6 +18,7 @@ SUPABASE_URL = os.environ.get("SUPABASE_URL", "").rstrip("/")
 SUPABASE_SERVICE_KEY = os.environ.get("SUPABASE_SERVICE_KEY", "")
 SUPABASE_BUCKET = os.environ.get("SUPABASE_BUCKET", "dissertation-files")
 
+STORAGE_ENABLED = bool(SUPABASE_URL and SUPABASE_SERVICE_KEY)
 
 
 def _headers(content_type=None):
@@ -32,17 +32,18 @@ def upload_bytes(path, data, content_type="application/octet-stream"):
     """Uploads raw bytes to Supabase Storage at `path` inside the bucket."""
     url = f"{SUPABASE_URL}/storage/v1/object/{SUPABASE_BUCKET}/{path}"
     resp = requests.post(url, headers=_headers(content_type), data=data, params={"upsert": "true"})
-    resp.raise_for_status()
-    return path
-
-
-def upload_bytes(path, data, content_type="application/octet-stream"):
-    """Uploads raw bytes to Supabase Storage at `path` inside the bucket."""
-    url = f"{SUPABASE_URL}/storage/v1/object/{SUPABASE_BUCKET}/{path}"
-    resp = requests.post(url, headers=_headers(content_type), data=data, params={"upsert": "true"})
     if not resp.ok:
         raise Exception(f"Supabase storage upload failed ({resp.status_code}): {resp.text}")
     return path
+
+
+def download_bytes(path):
+    """Downloads raw bytes from Supabase Storage at `path`."""
+    url = f"{SUPABASE_URL}/storage/v1/object/{SUPABASE_BUCKET}/{path}"
+    resp = requests.get(url, headers=_headers())
+    resp.raise_for_status()
+    return resp.content
+
 
 def delete_object(path):
     """Deletes a file from Supabase Storage (best-effort, ignores errors)."""
